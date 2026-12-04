@@ -1,35 +1,61 @@
 {
-    "require-dev": {
-        "sof3/pharynx": "^0.3.6",
-        "phpstan/phpstan": "^1.10",
-        "customiesdev/customies": "dev-master",
-        "friendsofphp/php-cs-fixer": "^3.25"
-    },
+    "name": "nhanaz-plugins/no-bedrock-bridging",
+    "description": "Prevents Bedrock bridging with an animated NPC dialogue on Axolotl-PM.",
+    "type": "project",
     "require": {
-        "pocketmine/pocketmine-mp": "^5.0.0",
-        "cosmicpe/npcdialogue": "^0.0.2"
+        "php": "^8.4",
+        "axolotlbucketlabs/resource-pack-manager": "dev-main",
+        "cosmicpe/npcdialogue": "^0.0.2",
+        "pocketmine/pocketmine-mp": "^5.0.0"
     },
-    "autoload": {
-        "classmap": ["src"]
+    "require-dev": {
+        "axolotlbucketlabs/customies": "dev-main",
+        "axolotl-pm/pocketmine-mp": "5.51.3",
+        "phpstan/phpstan": "^2.3.7"
     },
-    "repositories": [{
-        "type": "package",
-        "package": {
-            "name": "customiesdev/customies",
-            "version": "dev-master",
-            "autoload": {
-                "classmap": ["src"]
-            },
-            "source": {
-                "url": "https://github.com/CustomiesDevs/Customies",
-                "type": "git",
-                "reference": "master"
-            }
+    "repositories": [
+        {
+            "type": "vcs",
+            "url": "https://github.com/axolotl-pm/PocketMine-MP",
+            "no-api": true
+        },
+        {
+            "type": "vcs",
+            "url": "https://github.com/AxolotlBucketLabs/Customies",
+            "no-api": true
+        },
+        {
+            "type": "vcs",
+            "url": "https://github.com/AxolotlBucketLabs/ResourcePackManager",
+            "no-api": true
         }
-    }],
+    ],
+    "minimum-stability": "dev",
+    "prefer-stable": true,
+    "autoload": {
+        "psr-4": {
+            "Endermanbugzjfc\\NoBedrockBridging\\": "src/Endermanbugzjfc/NoBedrockBridging/"
+        }
+    },
+    "config": {
+        "allow-plugins": false,
+        "platform": {
+            "php": "8.4.0"
+        },
+        "platform-check": true,
+        "sort-packages": true
+    },
     "scripts": {
-        "phpstan": [
-            "./vendor/bin/phpstan analyse src --level max"
+        "lint": [
+            "@php -l src/Endermanbugzjfc/NoBedrockBridging/Main.php",
+            "@php -l src/Endermanbugzjfc/NoBedrockBridging/DialogueEntity.php",
+            "@php -l src/Endermanbugzjfc/NoBedrockBridging/DialogueMessages.php"
+        ],
+        "phpstan": "@php -d opcache.enable_cli=0 vendor/bin/phpstan analyse --configuration=phpstan.neon.dist --no-progress",
+        "check": [
+            "@composer validate --no-check-publish",
+            "@lint",
+            "@phpstan"
         ]
     }
 }

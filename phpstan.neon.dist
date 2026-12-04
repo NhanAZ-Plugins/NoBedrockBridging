@@ -1,0 +1,9 @@
+parameters:
+    level: max
+    phpVersion: 80400
+    paths:
+        - src
+    bootstrapFiles:
+        - vendor/autoload.php
+    tmpDir: .phpstan-cache
+    checkMissingCallableSignature: true

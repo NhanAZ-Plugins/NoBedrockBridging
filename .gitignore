@@ -1,2 +1,5 @@
 vendor*
 *.cache
+.phpstan-cache/
+.devtools-virions*/
+build/
